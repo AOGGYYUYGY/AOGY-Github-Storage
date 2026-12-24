@@ -1,0 +1,22 @@
+struct skb_shared_info {
+	__u8                       flags;                /*     0     1 */
+	__u8                       meta_len;             /*     1     1 */
+	__u8                       nr_frags;             /*     2     1 */
+	__u8                       tx_flags;             /*     3     1 */
+	unsigned short             gso_size;             /*     4     2 */
+	unsigned short             gso_segs;             /*     6     2 */
+	struct sk_buff *           frag_list;            /*     8     8 */
+	struct skb_shared_hwtstamps hwtstamps;           /*    16     8 */
+	unsigned int               gso_type;             /*    24     4 */
+	u32                        tskey;                /*    28     4 */
+	atomic_t                   dataref;              /*    32     4 */
+	unsigned int               xdp_frags_size;       /*    36     4 */
+	void *                     destructor_arg;       /*    40     8 */
+	u64                        android_oem_data1[3]; /*    48    24 */
+	/* --- cacheline 1 boundary (64 bytes) was 8 bytes ago --- */
+	skb_frag_t                 frags[17];            /*    72   272 */
+
+	/* size: 344, cachelines: 6, members: 15 */
+	/* last cacheline: 24 bytes */
+};
+

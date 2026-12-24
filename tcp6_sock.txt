@@ -1,0 +1,15 @@
+struct tcp6_sock {
+	struct tcp_sock            tcp;                  /*     0  2368 */
+
+	/* XXX last struct has 1 hole, 1 bit hole */
+
+	/* --- cacheline 37 boundary (2368 bytes) --- */
+	struct ipv6_pinfo          inet6;                /*  2368   152 */
+
+	/* XXX last struct has 3 holes */
+
+	/* size: 2520, cachelines: 40, members: 2 */
+	/* member types with holes: 2, total: 4, bit holes: 1, total: 1 */
+	/* last cacheline: 24 bytes */
+};
+

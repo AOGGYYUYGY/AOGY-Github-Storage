@@ -1,0 +1,77 @@
+struct ipv6_pinfo {
+	struct in6_addr            saddr;                /*     0    16 */
+	struct in6_pktinfo         sticky_pktinfo;       /*    16    20 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	const struct in6_addr  *   daddr_cache;          /*    40     8 */
+	__be32                     flow_label;           /*    48     4 */
+	__u32                      frag_size;            /*    52     4 */
+	__u16                      __unused_1:7;         /*    56: 0  2 */
+	__s16                      hop_limit:9;          /*    56: 7  2 */
+	__u16                      mc_loop:1;            /*    58: 0  2 */
+	__u16                      __unused_2:6;         /*    58: 1  2 */
+	__s16                      mcast_hops:9;         /*    58: 7  2 */
+	int                        ucast_oif;            /*    60     4 */
+	/* --- cacheline 1 boundary (64 bytes) --- */
+	int                        mcast_oif;            /*    64     4 */
+	union {
+		struct {
+			__u16      srcrt:1;              /*    68: 0  2 */
+			__u16      osrcrt:1;             /*    68: 1  2 */
+			__u16      rxinfo:1;             /*    68: 2  2 */
+			__u16      rxoinfo:1;            /*    68: 3  2 */
+			__u16      rxhlim:1;             /*    68: 4  2 */
+			__u16      rxohlim:1;            /*    68: 5  2 */
+			__u16      hopopts:1;            /*    68: 6  2 */
+			__u16      ohopopts:1;           /*    68: 7  2 */
+			__u16      dstopts:1;            /*    68: 8  2 */
+			__u16      odstopts:1;           /*    68: 9  2 */
+			__u16      rxflow:1;             /*    68:10  2 */
+			__u16      rxtclass:1;           /*    68:11  2 */
+			__u16      rxpmtu:1;             /*    68:12  2 */
+			__u16      rxorigdstaddr:1;      /*    68:13  2 */
+			__u16      recvfragsize:1;       /*    68:14  2 */
+		} bits;                                  /*    68     2 */
+		__u16              all;                  /*    68     2 */
+	} rxopt;                                         /*    68     2 */
+	__u16                      recverr:1;            /*    70: 0  2 */
+	__u16                      sndflow:1;            /*    70: 1  2 */
+	__u16                      repflow:1;            /*    70: 2  2 */
+	__u16                      pmtudisc:3;           /*    70: 3  2 */
+	__u16                      padding:1;            /*    70: 6  2 */
+	__u16                      srcprefs:3;           /*    70: 7  2 */
+	__u16                      dontfrag:1;           /*    70:10  2 */
+	__u16                      autoflowlabel:1;      /*    70:11  2 */
+	__u16                      autoflowlabel_set:1;  /*    70:12  2 */
+	__u16                      mc_all:1;             /*    70:13  2 */
+	__u16                      recverr_rfc4884:1;    /*    70:14  2 */
+	__u16                      rtalert_isolate:1;    /*    70:15  2 */
+	__u8                       min_hopcount;         /*    72     1 */
+	__u8                       tclass;               /*    73     1 */
+
+	/* XXX 2 bytes hole, try to pack */
+
+	__be32                     rcv_flowinfo;         /*    76     4 */
+	__u32                      dst_cookie;           /*    80     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	struct ipv6_mc_socklist *  ipv6_mc_list;         /*    88     8 */
+	struct ipv6_ac_socklist *  ipv6_ac_list;         /*    96     8 */
+	struct ipv6_fl_socklist *  ipv6_fl_list;         /*   104     8 */
+	struct ipv6_txoptions *    opt;                  /*   112     8 */
+	struct sk_buff *           pktoptions;           /*   120     8 */
+	/* --- cacheline 2 boundary (128 bytes) --- */
+	struct sk_buff *           rxpmtu;               /*   128     8 */
+	struct inet6_cork          cork;                 /*   136    16 */
+
+	/* XXX last struct has 6 bytes of padding */
+
+	/* size: 152, cachelines: 3, members: 36 */
+	/* sum members: 136, holes: 3, sum holes: 10 */
+	/* sum bitfield members: 48 bits (6 bytes) */
+	/* paddings: 1, sum paddings: 6 */
+	/* last cacheline: 24 bytes */
+};
+

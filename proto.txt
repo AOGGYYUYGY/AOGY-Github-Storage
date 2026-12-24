@@ -1,0 +1,79 @@
+struct proto {
+	void                       (*close)(struct sock *, long); /*     0     8 */
+	int                        (*pre_connect)(struct sock *, struct sockaddr *, int); /*     8     8 */
+	int                        (*connect)(struct sock *, struct sockaddr *, int); /*    16     8 */
+	int                        (*disconnect)(struct sock *, int); /*    24     8 */
+	struct sock *              (*accept)(struct sock *, int, int *, bool); /*    32     8 */
+	int                        (*ioctl)(struct sock *, int, unsigned long); /*    40     8 */
+	int                        (*init)(struct sock *); /*    48     8 */
+	void                       (*destroy)(struct sock *); /*    56     8 */
+	/* --- cacheline 1 boundary (64 bytes) --- */
+	void                       (*shutdown)(struct sock *, int); /*    64     8 */
+	int                        (*setsockopt)(struct sock *, int, int, sockptr_t, unsigned int); /*    72     8 */
+	int                        (*getsockopt)(struct sock *, int, int, char *, int *); /*    80     8 */
+	void                       (*keepalive)(struct sock *, int); /*    88     8 */
+	int                        (*compat_ioctl)(struct sock *, unsigned int, unsigned long); /*    96     8 */
+	int                        (*sendmsg)(struct sock *, struct msghdr *, size_t); /*   104     8 */
+	int                        (*recvmsg)(struct sock *, struct msghdr *, size_t, int, int *); /*   112     8 */
+	int                        (*sendpage)(struct sock *, struct page *, int, size_t, int); /*   120     8 */
+	/* --- cacheline 2 boundary (128 bytes) --- */
+	int                        (*bind)(struct sock *, struct sockaddr *, int); /*   128     8 */
+	int                        (*bind_add)(struct sock *, struct sockaddr *, int); /*   136     8 */
+	int                        (*backlog_rcv)(struct sock *, struct sk_buff *); /*   144     8 */
+	bool                       (*bpf_bypass_getsockopt)(int, int); /*   152     8 */
+	void                       (*release_cb)(struct sock *); /*   160     8 */
+	int                        (*hash)(struct sock *); /*   168     8 */
+	void                       (*unhash)(struct sock *); /*   176     8 */
+	void                       (*rehash)(struct sock *); /*   184     8 */
+	/* --- cacheline 3 boundary (192 bytes) --- */
+	int                        (*get_port)(struct sock *, unsigned short); /*   192     8 */
+	void                       (*put_port)(struct sock *); /*   200     8 */
+	int                        (*psock_update_sk_prot)(struct sock *, struct sk_psock *, bool); /*   208     8 */
+	unsigned int               inuse_idx;            /*   216     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	bool                       (*stream_memory_free)(const struct sock  *, int); /*   224     8 */
+	bool                       (*sock_is_readable)(struct sock *); /*   232     8 */
+	void                       (*enter_memory_pressure)(struct sock *); /*   240     8 */
+	void                       (*leave_memory_pressure)(struct sock *); /*   248     8 */
+	/* --- cacheline 4 boundary (256 bytes) --- */
+	atomic_long_t *            memory_allocated;     /*   256     8 */
+	int *                      per_cpu_fw_alloc;     /*   264     8 */
+	struct percpu_counter *    sockets_allocated;    /*   272     8 */
+	unsigned long *            memory_pressure;      /*   280     8 */
+	long *                     sysctl_mem;           /*   288     8 */
+	int *                      sysctl_wmem;          /*   296     8 */
+	int *                      sysctl_rmem;          /*   304     8 */
+	u32                        sysctl_wmem_offset;   /*   312     4 */
+	u32                        sysctl_rmem_offset;   /*   316     4 */
+	/* --- cacheline 5 boundary (320 bytes) --- */
+	int                        max_header;           /*   320     4 */
+	bool                       no_autobind;          /*   324     1 */
+
+	/* XXX 3 bytes hole, try to pack */
+
+	struct kmem_cache *        slab;                 /*   328     8 */
+	unsigned int               obj_size;             /*   336     4 */
+	slab_flags_t               slab_flags;           /*   340     4 */
+	unsigned int               useroffset;           /*   344     4 */
+	unsigned int               usersize;             /*   348     4 */
+	unsigned int *             orphan_count;         /*   352     8 */
+	struct request_sock_ops *  rsk_prot;             /*   360     8 */
+	struct timewait_sock_ops * twsk_prot;            /*   368     8 */
+	union {
+		struct inet_hashinfo * hashinfo;         /*   376     8 */
+		struct udp_table * udp_table;            /*   376     8 */
+		struct raw_hashinfo * raw_hash;          /*   376     8 */
+		struct smc_hashinfo * smc_hash;          /*   376     8 */
+	} h;                                             /*   376     8 */
+	/* --- cacheline 6 boundary (384 bytes) --- */
+	struct module *            owner;                /*   384     8 */
+	char                       name[32];             /*   392    32 */
+	struct list_head           node;                 /*   424    16 */
+	int                        (*diag_destroy)(struct sock *, int); /*   440     8 */
+
+	/* size: 448, cachelines: 7, members: 56 */
+	/* sum members: 441, holes: 2, sum holes: 7 */
+};
+
